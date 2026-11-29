@@ -16,7 +16,7 @@
 \definecolor{CVAccent}{HTML}{213E50}
 \definecolor{CVMuted}{HTML}{555555}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{2.5pt}
+\setlength{\parskip}{2pt}
 \setlength{\emergencystretch}{2em}
 \linespread{1.07}
 \raggedbottom
@@ -29,7 +29,7 @@
 \fancyfoot[L]{\footnotesize\color{CVMuted}\CVName}
 \fancyfoot[R]{\footnotesize\color{CVMuted}\thepage}
 \newcommand{\CVSection}[1]{%
-  \par\addvspace{11pt}\Needspace{3\baselineskip}
+  \par\addvspace{8pt}\Needspace{3\baselineskip}
   \phantomsection\addcontentsline{toc}{section}{#1}%
   {\large\scshape #1}\par\vspace{2pt}\hrule height 0.4pt\vspace{6pt}}
 \newcommand{\CVEntry}[4]{%
@@ -41,7 +41,7 @@
   #4\par}
 % Shared entry block: identical heading/role/body spacing for research and leadership.
 \newlength{\CVEntryGap}
-\setlength{\CVEntryGap}{8pt}
+\setlength{\CVEntryGap}{5pt}
 % Shared compact-item spacing for Honors and Leadership & Teaching.
 \newlength{\CVCompactEntryGap}
 \setlength{\CVCompactEntryGap}{4pt}
@@ -87,7 +87,7 @@
 \newcommand{\CVAward}[3]{\CVCompactEntry{#1}{#2}{}{#3}}
 \newcommand{\CVParagraph}[2]{\par\Needspace{\baselineskip}\textbf{#1}\enspace #2\par\addvspace{2pt}}
 \newcommand{\CVSkill}[2]{\par\noindent\textbf{#1}\enspace #2\par}
-\newenvironment{CVBullets}{\begin{itemize}[leftmargin=1.2em,itemsep=7pt,topsep=\CVBulletTopSpace,parsep=0pt,partopsep=0pt]}{\end{itemize}}
+\newenvironment{CVBullets}{\begin{itemize}[leftmargin=1.2em,itemsep=4pt,topsep=\CVBulletTopSpace,parsep=0pt,partopsep=0pt]}{\end{itemize}}
 \newif\ifCVDraft
 \CVDraftfalse
 
@@ -121,7 +121,7 @@
 
 % Source: content/interests.tex
 \CVSection{Research Interests}
-Computer Architecture and Systems for Emerging Workloads; Heterogeneous/Reconfigurable Computing.
+Computer Architecture; Compilers; Systems for Machine Learning; Hardware-Software Co-Design.
 
 
 % Source: content/education.tex
@@ -162,11 +162,12 @@ Computer Architecture and Systems for Emerging Workloads; Heterogeneous/Reconfig
 \CVExperience{May 2025 -- Present}
  {Independent Research Collaboration (CMU, KAIST)}
  {CMU SysCALL \textperiodcentered\ KAIST CASys}
- {Advisors: Prof. Olivia Hsu and Prof. Jongse Park.
+ {Supervisors: Prof. Olivia Hsu and Prof. Jongse Park.
   \begin{CVBullets}
-   \item Characterized six multi-turn agent workloads and identified \textbf{fresh-prefill demand and live-session KV working sets} as key constraints on GPU-to-PIM replacement. Evaluated how KV-cache eviction and Session-KV residency affect energy--latency tradeoffs.
-   \item Extended LLMServingSim for long-context and memory-pressure studies, including an \textbf{analytical communication backend (5.3$\times$ faster, $\sim$2\% error vs. Astra-Sim)}. Built a configurable simulator for workload--hardware design-space exploration.
-   \item Proposed the \textbf{spatial-locality hypothesis behind diagonal attention} in autoregressive image generation and identified extreme sparsity as a key evaluation regime (2nd author, IISWC'26).
+   \item Characterized six multi-turn agent workloads and identified \textbf{fresh-prefill demand and live-session KV working sets} as key constraints on GPU-to-PIM replacement (IISWC'26 [1]). Evaluated how KV-cache eviction and Session-KV residency affect energy-latency tradeoffs.
+   \item Extended LLMServingSim for long-context and memory-pressure studies [1], including an \textbf{analytical communication backend (5.3$\times$ faster, $\sim$2\% error vs. Astra-Sim)}. Built a configurable simulator for workload-hardware design-space exploration.
+   \item Proposed the \textbf{spatial-locality hypothesis behind diagonal attention} in autoregressive image generation and identified extreme sparsity as a key evaluation regime (IISWC'26 [2]).
+   
   \end{CVBullets}}
 \CVExperience{Jun 2024 -- Present}
  {Agency for Defense Development (ADD)}
@@ -174,10 +175,10 @@ Computer Architecture and Systems for Emerging Workloads; Heterogeneous/Reconfig
  {}
 \CVExperience{Dec 2020 -- Nov 2024}
  {UNIST S2Lab}{Undergraduate Researcher}
- {Advisor: Prof. Yuseok Jeon.
+ {Supervisor: Prof. Yuseok Jeon.
   \begin{CVBullets}
-   \item Analyzed custom memory allocators across 100+ real-world C/C++ projects, \textbf{generalized AddressSanitizer false negatives into Arena and Recycler patterns}, and defined CodeQL rules for CMA identification based on common allocator-operation patterns.
-   \item Designed \textbf{Clang/LLVM instrumentation and an allocator-aware ASan runtime} with redzones and per-instance quarantine, preserving allocator semantics at 1.09$\times$ average runtime.
+   \item Analyzed the top 100 GitHub C/C++ projects and identified 78 custom memory allocators. \textbf{Generalized AddressSanitizer false negatives into Arena and Recycler patterns}, and defined CodeQL rules for CMA identification based on common allocator-operation patterns (S\&P'25 [4]).
+   \item Designed \textbf{Clang/LLVM instrumentation and an allocator-aware ASan runtime} with redzones and per-instance quarantine, preserving allocator semantics at 9.63\% average overhead over ASan.
    \item Refined testing and root-cause analysis methods to target CMA-related execution paths, uncovering \textbf{19 previously unknown memory bugs, including 7 CVEs} (\CVLink{https://nvd.nist.gov/vuln/detail/CVE-2024-11235}{one critical PHP vulnerability}).
   \end{CVBullets}}
 
@@ -187,7 +188,7 @@ Computer Architecture and Systems for Emerging Workloads; Heterogeneous/Reconfig
 \CVAward{2022}{Top Prize (Minister of Science and ICT Award)}
  {Millitech Challenge, Republic of Korea.}
 \CVAward{2022}{National Science \& Technology Scholarship}{}
-\CVAward{2021}{Excellence Prize}
+\CVAward{2022}{Silver Prize (4th place)}
  {UNIST-POSTECH-KAIST Data Science Competition.}
 
 
@@ -196,13 +197,13 @@ Computer Architecture and Systems for Emerging Workloads; Heterogeneous/Reconfig
 \CVLeadership{Sep 2020 -- Feb 2024}
  {Hacker's EXciting Academy (HeXA), UNIST}{President (2021)}
  {\begin{CVBullets}
-  \item Organized technical study groups, guest lectures, and peer-led projects during COVID-19.
+  \item Revived club activities stalled by COVID-19 with study groups, guest lectures, and peer-led projects.
   \end{CVBullets}}
 \CVLeadership{Sep 2021 -- Dec 2022}
  {Student Council, UNIST}
  {Design \& Information Team Lead (2022); Student Platform Development TF Lead (2021)}
  {\begin{CVBullets}
-  \item Built a student-information website to make campus information accessible without social media.
+  \item Led a team to build a website that made student council information accessible without social media.
   \end{CVBullets}}
 \CVLeadership{}{Teaching Assistant / Lecturer}{AI Programming Foundation/I/II (Summer/Fall 2021, Spring/Fall 2022)}{}
 \CVLeadership{}{Instructor}{CSE ABC Camp (Winter 2023/2024), Python Campus (2021), C/Arduino Summer Camp (Summer 2020)}{}
