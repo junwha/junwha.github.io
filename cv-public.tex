@@ -96,7 +96,8 @@
   \item \textbf{#2}\par #3\par
   \textit{#4}\if\relax\detokenize{#5}\relax\else; #5\fi.\if\relax\detokenize{#6}\relax\else\enspace #6\fi
   \end{list}\end{samepage}\par}
-\newcommand{\CVAward}[3]{\CVCompactEntry{#1}{#2}{}{#3}}
+% Honors: a small gap between the prize line and the issuer line below it.
+\newcommand{\CVAward}[3]{\CVCompactEntry{#1}{#2}{}{\vspace{1pt}#3}}
 \newcommand{\CVParagraph}[2]{\par\Needspace{\baselineskip}\textbf{#1}\enspace #2\par\addvspace{2pt}}
 \newcommand{\CVSkill}[2]{\par\noindent\textbf{#1}\enspace #2\par}
 \newenvironment{CVBullets}{\begin{itemize}[leftmargin=1.2em,itemsep=4pt,topsep=\CVBulletTopSpace,parsep=0pt,partopsep=0pt]}{\end{itemize}}
@@ -180,7 +181,7 @@ Computer Architecture; Compilers; Systems for Machine Learning; Hardware-Softwar
  {\CVLink{https://syscall.ece.cmu.edu/}{CMU SysCALL} \textperiodcentered\ KAIST CASYS}
  {Supervisors: Prof. \CVLink{https://weiya711.github.io/}{Olivia Hsu} and Prof. \CVLink{https://jongse-park.github.io/}{Jongse Park}.
   \begin{CVBullets}
-   \item Characterized six multi-turn agent workloads and identified \textbf{fresh-prefill demand and live-session KV working sets} as key constraints on GPU-to-PIM replacement (IISWC'26 \CVCite{1}). Evaluated how KV-cache eviction and Session-KV residency affect energy-latency tradeoffs.
+   \item Characterized six multi-turn agent workloads and identified \textbf{fresh-prefill demand and live-session KV working sets} as key constraints on GPU-to-PIM replacement (IISWC'26 \CVCite{1}). Evaluated how KV-cache eviction and Session-KV residency affect energy-latency trade-offs.
    \item Extended \CVLink{https://github.com/casys-kaist/LLMServingSim}{LLMServingSim} for long-context and memory-pressure studies \CVCite{1}, including an \textbf{analytical communication backend (5.3$\times$ faster, $\sim$2\% error vs. Astra-Sim)}.
    \item Proposed the \textbf{spatial-locality hypothesis behind diagonal attention} in autoregressive image generation and identified extreme sparsity as a key evaluation regime (IISWC'26 \CVCite{2}).
    
