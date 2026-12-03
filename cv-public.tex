@@ -7,7 +7,7 @@
 % Source: templates/core.tex
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[top=0.85in,bottom=0.67in,left=0.85in,right=0.85in,footskip=0.35in]{geometry}
+\usepackage[top=0.70in,bottom=0.67in,left=0.85in,right=0.85in,footskip=0.35in]{geometry}
 \usepackage{mathpazo}
 \usepackage{microtype,enumitem,tabularx,array,xcolor,needspace,fancyhdr}
 \usepackage[colorlinks=true,urlcolor=black,linkcolor=black]{hyperref}
@@ -25,6 +25,18 @@
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \newcommand{\CVLink}[2]{\href{#1}{#2}}
+% Each paper URL is set once in content/publications.tex with \CVPaperURL{n}{url};
+% the title link, the [paper] tag and body citations (\CVCite{n}) all read it.
+\newcommand{\CVPaperURL}[2]{\expandafter\def\csname CVPaperURL#1\endcsname{#2}}
+\newcommand{\CVPaper}[1]{\csname CVPaperURL#1\endcsname}
+\newcommand{\CVCite}[1]{\href{\CVPaper{#1}}{[\textcolor{CVLinkBlue}{#1}]}}
+% One link blue, used for the header contact links and the word inside publication tags.
+\definecolor{CVLinkBlue}{HTML}{6464B4}
+\newcommand{\CVBlueLink}[2]{\href{#1}{\textcolor{CVLinkBlue}{#2}}}
+% Link tag after a publication's venue, e.g. [code]: blue word, brackets in the footer gray.
+% An empty URL prints the tag unlinked.
+\newcommand{\CVTagBody}[1]{\textcolor{CVMuted}{[}\textcolor{CVLinkBlue}{#1}\textcolor{CVMuted}{]}}
+\newcommand{\CVTag}[2]{\if\relax\detokenize{#1}\relax\CVTagBody{#2}\else\href{#1}{\CVTagBody{#2}}\fi}
 \newcommand{\CVSelf}{\textbf{Junwha Hong}}
 \fancyfoot[L]{\footnotesize\color{CVMuted}\CVName}
 \fancyfoot[R]{\footnotesize\color{CVMuted}\thepage}
@@ -34,7 +46,7 @@
   {\large\scshape #1}\par\vspace{2pt}\hrule height 0.4pt\vspace{6pt}}
 \newcommand{\CVEntry}[4]{%
   \par\Needspace{4\baselineskip}
-  \begin{tabularx}{\linewidth}{@{}X>{\raggedleft\arraybackslash}p{1.58in}@{}}
+  \begin{tabularx}{\linewidth}{@{}X>{\raggedleft\arraybackslash}p{2.1in}@{}}
   \textbf{#2} & {\small #1}\\
   \end{tabularx}\vspace{-4pt}\par
   \if\relax\detokenize{#3}\relax\else{\itshape #3}\par\fi
@@ -54,7 +66,7 @@
   \par\Needspace{4\baselineskip}%
   \noindent\begin{minipage}{\linewidth}%
   \setlength{\parskip}{0pt}%
-  \begin{tabularx}{\linewidth}{@{}X>{\raggedleft\arraybackslash}p{1.58in}@{}}
+  \begin{tabularx}{\linewidth}{@{}X>{\raggedleft\arraybackslash}p{2.1in}@{}}
   \textbf{#2} & {\small #1}\\
   \end{tabularx}\par\vspace{-3pt}%
   \if\relax\detokenize{#3}\relax\else{\itshape #3}\par\vspace{\CVRoleBodyGap}\fi
@@ -82,7 +94,7 @@
   \par\addvspace{6pt}\begin{samepage}
   \begin{list}{[\textnormal{#1}]}{\leftmargin=2em\labelwidth=1.6em\labelsep=.4em\topsep=0pt\parsep=0pt\itemsep=0pt}
   \item \textbf{#2}\par #3\par
-  \textit{#4}\if\relax\detokenize{#5}\relax\else; #5\fi.\enspace {\small #6}
+  \textit{#4}\if\relax\detokenize{#5}\relax\else; #5\fi.\if\relax\detokenize{#6}\relax\else\enspace #6\fi
   \end{list}\end{samepage}\par}
 \newcommand{\CVAward}[3]{\CVCompactEntry{#1}{#2}{}{#3}}
 \newcommand{\CVParagraph}[2]{\par\Needspace{\baselineskip}\textbf{#1}\enspace #2\par\addvspace{2pt}}
@@ -103,25 +115,25 @@
 
 % Source: content/profile.tex
 \newcommand{\CVName}{Junwha Hong}
-\newcommand{\CVTagline}{Agency for Defense Development, South Korea}
+\newcommand{\CVTagline}{Research Officer at the Agency for Defense Development, South Korea}
 \newcommand{\CVContacts}{%
- \CVLink{mailto:qbit@unist.ac.kr}{qbit@unist.ac.kr}\enspace\textperiodcentered\enspace
- \CVLink{https://junwha.github.io/}{junwha.github.io}\enspace\textperiodcentered\enspace
- \CVLink{https://scholar.google.com/citations?user=IU5VRy8AAAAJ\&hl=en}{Google Scholar}\enspace\textperiodcentered\enspace
- \CVLink{https://github.com/junwha}{GitHub}}
+ \CVBlueLink{mailto:qbit@unist.ac.kr}{qbit@unist.ac.kr}\enspace\textperiodcentered\enspace
+ \CVBlueLink{https://junwha.github.io/}{junwha.github.io}\enspace\textperiodcentered\enspace
+ \CVBlueLink{https://scholar.google.com/citations?user=IU5VRy8AAAAJ\&hl=en}{Google Scholar}\enspace\textperiodcentered\enspace
+ \CVBlueLink{https://github.com/junwha}{GitHub}}
 \hypersetup{pdftitle={Junwha Hong -- Curriculum Vitae},pdfauthor={Junwha Hong}}
 
 \newif\ifCVADDBullets
 \CVADDBulletsfalse
 \begin{document}
-\CVHeader{\CVName}{\textbf{\CVTagline}}{\CVContacts}
+\CVHeader{\CVName}{\CVTagline}{\CVContacts}
 
 % Source: variants/homepage.tex
 % homepage version of the shared CV. ADD details controlled by build script.
 
 % Source: content/interests.tex
 \CVSection{Research Interests}
-Computer Architecture; Compilers; Systems for Machine Learning; Hardware-Software Co-Design.
+Computer Architecture; Compilers; Systems for Machine Learning; Hardware-Software Co-Design
 
 
 % Source: content/education.tex
@@ -130,65 +142,70 @@ Computer Architecture; Compilers; Systems for Machine Learning; Hardware-Softwar
   {Ulsan National Institute of Science and Technology (UNIST)}
   {B.S. in Computer Science and Engineering, \textbf{summa cum laude}}
   {GPA: 4.13/4.3 (98.3/100), Ranked 4th out of 296 students
-   \CVCoursework{Tensor Processor Design for Image Recognition, Building Customized Computers, Parallel Computing, Computer Architecture, Cloud Computing.}}
+   \CVCoursework{Tensor Processor Design for Image Recognition, Building Customized Computers, Parallel Computing, Computer Architecture, Cloud Computing}}
 
 
 % Source: content/publications.tex
+\CVPaperURL{1}{https://ieeexplore.ieee.org/document/11766209/}
+\CVPaperURL{2}{https://ieeexplore.ieee.org/document/11766227/}
+\CVPaperURL{3}{https://arxiv.org/abs/2511.04117}
+\CVPaperURL{4}{https://ieeexplore.ieee.org/document/11023389/}
 \CVSection{Publications}
 \CVPublication{1}
- {\CVLink{https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=How+Far+Can+PIMs+Replace+GPUs+in+Energy-Efficient+Multi-Turn+Agent+Serving}{How Far Can PIMs Replace GPUs in Energy-Efficient Multi-Turn Agent Serving?}}
+ {\CVLink{\CVPaper{1}}{How Far Can PIMs Replace GPUs in Energy-Efficient Multi-Turn Agent Serving?}}
  {\CVSelf, Guseul Heo, Hyunsu Ye, Jongse Park, Olivia Hsu}
- {IEEE International Symposium on Workload Characterization (IISWC), 2026, pp.~679--682}{}
- {}
+ {IEEE International Symposium on Workload Characterization (\textbf{IISWC}), 2026, pp.~679--682}{}
+ {\CVTag{\CVPaper{1}}{paper}}
 \CVPublication{2}
- {\CVLink{https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Understanding+and+Exploiting+Diagonal+Attention+Sparsity+in+Autoregressive+Image+Generation}{Understanding and Exploiting Diagonal Attention Sparsity in Autoregressive Image Generation}}
+ {\CVLink{\CVPaper{2}}{Understanding and Exploiting Diagonal Attention Sparsity in Autoregressive Image Generation}}
  {Daeun Kim, \CVSelf, Changhun Oh, Yoonsung Kim, Yoonhyeong Lee, Jongse Park}
- {IEEE International Symposium on Workload Characterization (IISWC), 2026, pp.~325--339}{}
- {}
+ {IEEE International Symposium on Workload Characterization (\textbf{IISWC}), 2026, pp.~325--339}{}
+ {\CVTag{\CVPaper{2}}{paper}}
 \CVPublication{3}
- {\CVLink{https://arxiv.org/abs/2511.04117}{Tortoise and Hare Guidance: Accelerating Diffusion Model Inference with Multirate Integration}}
+ {\CVLink{\CVPaper{3}}{Tortoise and Hare Guidance: Accelerating Diffusion Model Inference with Multirate Integration}}
  {Yunghee Lee, Byeonghyun Pak, \CVSelf, Hoseong Kim}
- {Conference on Neural Information Processing Systems (NeurIPS), 2025, pp.~2871--2898}{}
- {}
+ {Conference on Neural Information Processing Systems (\textbf{NeurIPS}), 2025, pp.~2871--2898}{}
+ {\CVTag{\CVPaper{3}}{paper} \CVTag{https://github.com/yhlee-add/THG}{code}}
 \CVPublication{4}
- {\CVLink{https://ieeexplore.ieee.org/document/11023389/}{CMASan: Custom Memory Allocator-aware Address Sanitizer}}
+ {\CVLink{\CVPaper{4}}{CMASan: Custom Memory Allocator-aware Address Sanitizer}\enspace\textmd{(acceptance rate: 14.3\%)}}
  {\CVSelf, Wonil Jang, Mijung Kim, Lei Yu, Yonghwi Kwon, Yuseok Jeon}
- {IEEE Symposium on Security and Privacy (S\&P), 2025, pp.~740--757 \textbf{(Acceptance rate: 14.3\%)}}{}
- {}
+ {IEEE Symposium on Security and Privacy (\textbf{S\&P}), 2025, pp.~740--757}{}
+ {\CVTag{\CVPaper{4}}{paper} \CVTag{https://www.youtube.com/watch?v=Y9H7IxsTcgA}{talk} \CVTag{https://github.com/S2-Lab/CMASan}{code}}
 
 
 % Source: content/experience.tex
 \CVSection{Research Experience}
 \CVExperience{May 2025 -- Present}
  {Independent Research Collaboration (CMU, KAIST)}
- {CMU SysCALL \textperiodcentered\ KAIST CASys}
- {Supervisors: Prof. Olivia Hsu and Prof. Jongse Park.
+ {\CVLink{https://syscall.ece.cmu.edu/}{CMU SysCALL} \textperiodcentered\ KAIST CASYS}
+ {Supervisors: Prof. \CVLink{https://weiya711.github.io/}{Olivia Hsu} and Prof. \CVLink{https://jongse-park.github.io/}{Jongse Park}.
   \begin{CVBullets}
-   \item Characterized six multi-turn agent workloads and identified \textbf{fresh-prefill demand and live-session KV working sets} as key constraints on GPU-to-PIM replacement (IISWC'26 [1]). Evaluated how KV-cache eviction and Session-KV residency affect energy-latency tradeoffs.
-   \item Extended LLMServingSim for long-context and memory-pressure studies [1], including an \textbf{analytical communication backend (5.3$\times$ faster, $\sim$2\% error vs. Astra-Sim)}. Built a configurable simulator for workload-hardware design-space exploration.
-   \item Proposed the \textbf{spatial-locality hypothesis behind diagonal attention} in autoregressive image generation and identified extreme sparsity as a key evaluation regime (IISWC'26 [2]).
+   \item Characterized six multi-turn agent workloads and identified \textbf{fresh-prefill demand and live-session KV working sets} as key constraints on GPU-to-PIM replacement (IISWC'26 \CVCite{1}). Evaluated how KV-cache eviction and Session-KV residency affect energy-latency tradeoffs.
+   \item Extended \CVLink{https://github.com/casys-kaist/LLMServingSim}{LLMServingSim} for long-context and memory-pressure studies \CVCite{1}, including an \textbf{analytical communication backend (5.3$\times$ faster, $\sim$2\% error vs. Astra-Sim)}.
+   \item Proposed the \textbf{spatial-locality hypothesis behind diagonal attention} in autoregressive image generation and identified extreme sparsity as a key evaluation regime (IISWC'26 \CVCite{2}).
    
   \end{CVBullets}}
-\CVExperience{Jun 2024 -- Present}
- {Agency for Defense Development (ADD)}
+\CVExperience{Jun 2024 -- May 2027 (expected)}
+ {\CVLink{https://www.add.re.kr/eps}{Agency for Defense Development (ADD)}}
  {Research Officer (First Lieutenant), Republic of Korea Air Force}
  {}
 \CVExperience{Dec 2020 -- Nov 2024}
- {UNIST S2Lab}{Undergraduate Researcher}
- {Supervisor: Prof. Yuseok Jeon.
+ {\CVLink{https://s2-lab.github.io/}{UNIST S2Lab}}{Undergraduate Researcher}
+ {Supervisor: Prof. \CVLink{https://www.ysjeon.net/}{Yuseok Jeon}.
   \begin{CVBullets}
-   \item Analyzed the top 100 GitHub C/C++ projects and identified 78 custom memory allocators. \textbf{Generalized AddressSanitizer false negatives into Arena and Recycler patterns}, and defined CodeQL rules for CMA identification based on common allocator-operation patterns (S\&P'25 [4]).
+   \item Analyzed the top 100 GitHub C/C++ projects and identified 78 custom memory allocators. \textbf{Generalized AddressSanitizer false negatives into Arena and Recycler patterns}, and defined CodeQL rules for CMA identification based on common allocator-operation patterns (S\&P'25 \CVCite{4}).
    \item Designed \textbf{Clang/LLVM instrumentation and an allocator-aware ASan runtime} with redzones and per-instance quarantine, preserving allocator semantics at 9.63\% average overhead over ASan.
-   \item Refined testing and root-cause analysis methods to target CMA-related execution paths, uncovering \textbf{19 previously unknown memory bugs, including 7 CVEs} (\CVLink{https://nvd.nist.gov/vuln/detail/CVE-2024-11235}{one critical PHP vulnerability}).
+   \item Refined testing and root-cause analysis methods to target CMA-related execution paths, uncovering \textbf{19 previously unknown memory bugs, including 7 CVEs} (\CVBlueLink{https://nvd.nist.gov/vuln/detail/CVE-2024-11235}{one critical vulnerability in PHP}).
   \end{CVBullets}}
 
 
 % Source: content/awards.tex
 \CVSection{Honors}
-\CVAward{2022}{Top Prize (Minister of Science and ICT Award)}
+\CVAward{Dec 2022}{Top Prize (Minister of Science and ICT Award)}
  {Millitech Challenge, Republic of Korea.}
-\CVAward{2022}{National Science \& Technology Scholarship}{}
-\CVAward{2022}{Silver Prize (4th place)}
+\CVAward{Mar 2022}{National Science \& Technology Scholarship}
+ {Ministry of Science and ICT, Republic of Korea.}
+\CVAward{Jan 2022}{Silver Prize (4th place)}
  {UNIST-POSTECH-KAIST Data Science Competition.}
 
 
@@ -211,8 +228,8 @@ Computer Architecture; Compilers; Systems for Machine Learning; Hardware-Softwar
 
 % Source: content/skills.tex
 \CVSection{Technical Skills}
-\CVSkill{Programming Languages:}{C/C++, Python, Rust, Scala}
-\CVSkill{Compiler \& Hardware Tools:}{LLVM IR, CuTe, Chisel (Rocket Chip), Vivado HLS, TI C7x}
+\CVSkill{Programming Languages:}{C/C++, Python, Rust, Scala, Java}
+\CVSkill{Compiler \& Hardware Frameworks:}{LLVM IR, CuTe, Chisel (Rocket Chip), Vivado HLS, TVM}
 
 
 \end{document}
